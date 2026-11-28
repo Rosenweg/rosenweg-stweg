@@ -872,10 +872,12 @@ packages:
   rosenweg_basis:
     dependency: "direct main"
     description:
-      path: "/Users/stefan/Documents/stweg-arbeit/basis"
-      relative: false
-    source: path
-    version: "0.8.4"
+      path: "."
+      ref: "v0.8.8"
+      resolved-ref: "79af9bd06494ec350a87cf149ff44f1c59b87403"
+      url: "https://github.com/Rosenweg/rosenweg-basis.git"
+    source: git
+    version: "0.8.8"
   rxdart:
     dependency: transitive
     description:
