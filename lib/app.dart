@@ -21,6 +21,8 @@ const appAngaben = RosenwegApp(
   // (docs/gruppenfarbe.md), z. B. {RosenwegGruppe.verwaltung, RosenwegGruppe.technik};
   // dazu FARBEN in assets/logo/erzeugen.sh. neue-app.sh --farben setzt beides.
   farbGruppen: {RosenwegGruppe.verwaltung, RosenwegGruppe.technik},
+  // Blau fuer Ausschuss und Verwaltung, die Mitteilungen schreiben duerfen (Seitenrecht)
+  farbRechte: {'stweg-mitteilungen'},
 );
 
 /// --dart-define=RW_ATTRAPPE=1: ohne Anmeldung und ohne Server, mit

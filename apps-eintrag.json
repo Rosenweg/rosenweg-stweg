@@ -4,9 +4,9 @@
   "name": "Rosenweg STWEG",
   "repo": "Rosenweg/rosenweg-stweg",
   "paket": "ch.rosenweg4303.stweg",
-  "logo": "/img/apps/rosenweg-stweg.png",
-  "reihenfolge": 100,
-  "text": "Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.",
-  "fuer": "",
+  "logo": "/img/apps/rosenweg-stweg.png?v=20261128",
+  "reihenfolge": 110,
+  "text": "Meine Gemeinschaft: Mitteilungen deiner STWEG (die wichtigen als Benachrichtigung), Kontaktliste, Hausverwaltung, Ausschuss, Wohnungen und bei der MEG die Einstellplätze, mit Sprüngen zu Termine, Unterlagen, Projekte, Reparatur und Waschküche. Mitteilungen schreiben mit Text, Bild und Sichtbarkeit.",
+  "fuer": "Für alle Bewohner und Eigentümer. Mitteilungen schreiben: Ausschuss und Verwaltung ihrer STWEG; Kooperation: Technik und Präsident.",
   "technik": false
 }
