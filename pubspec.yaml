@@ -24,7 +24,7 @@ dependencies:
   rosenweg_basis:
     git:
       url: https://github.com/Rosenweg/rosenweg-basis.git
-      ref: 16700d76246c4e7156a8c6c5ea79bf5f11afb5fc
+      ref: 49cb6fcf5b70d7cfb724fc70fcdf93c40789b735
 
 dev_dependencies:
   flutter_test:

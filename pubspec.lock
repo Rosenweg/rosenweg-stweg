@@ -873,8 +873,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "16700d76246c4e7156a8c6c5ea79bf5f11afb5fc"
-      resolved-ref: "16700d76246c4e7156a8c6c5ea79bf5f11afb5fc"
+      ref: "49cb6fcf5b70d7cfb724fc70fcdf93c40789b735"
+      resolved-ref: "49cb6fcf5b70d7cfb724fc70fcdf93c40789b735"
       url: "https://github.com/Rosenweg/rosenweg-basis.git"
     source: git
     version: "0.9.0"
