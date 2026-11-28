@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rosenweg STWEG
+Comment=Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
+Exec=rosenweg-stweg
+# Name im Symbol-Thema (hicolor), kein Pfad.
+Icon=rosenweg-stweg
+Terminal=false
+# Dateiname = GTK-Anwendungskennung (APPLICATION_ID in linux/CMakeLists.txt).
+StartupWMClass=ch.rosenweg4303.stweg
+# Kategorie "Rosenweg" im Startmenue der Stationen (os-stationen 60-programme.sh)
+Categories=Office;Utility;
+Keywords=Rosenweg;

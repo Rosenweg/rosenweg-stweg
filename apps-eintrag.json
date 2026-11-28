@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Eintrag fuer das App-Register (Rosenweg/Website apps-register.json, Abschnitt 'apps', Schluessel = 'app'). Erst damit nimmt die Anlage Releases dieses Repos an. Logo: assets/logo/rosenweg-stweg-192.png nach www img/apps/rosenweg-stweg.png.",
+  "app": "stweg",
+  "name": "Rosenweg STWEG",
+  "repo": "Rosenweg/rosenweg-stweg",
+  "paket": "ch.rosenweg4303.stweg",
+  "logo": "/img/apps/rosenweg-stweg.png",
+  "reihenfolge": 100,
+  "text": "Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.",
+  "fuer": "",
+  "technik": false
+}
