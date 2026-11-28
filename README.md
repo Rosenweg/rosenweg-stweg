@@ -16,6 +16,7 @@ eigen macht.
 | Android 8 und neuer | `rosenweg-stweg-<version>.apk` (Rosenweg-Schlüssel) | auf geteilten Telefonen meldet Rosenweg Gerät an und ab |
 | Windows 10/11 | `Rosenweg-STWEG-<version>-Setup.exe` | unsigniert, solange kein Code-Signing-Zertifikat da ist (SmartScreen fragt einmal) |
 | macOS 11 und neuer | `Rosenweg-STWEG-<version>.dmg` | ohne Apple Developer ID ad hoc signiert (Gatekeeper fragt beim ersten Start) |
+| Web (Browser) | `rosenweg-stweg-web.tar.gz` am Release, ausgerollt nach [rosenweg4303.ch/app/stweg/](https://rosenweg4303.ch/app/stweg/) | meldet sich mit der Anmeldung der Website an, Rechte wie in der App (Server prüft Ausschuss/Verwaltung und Recht `stweg-mitteilungen`); kein Updater; rosenweg-basis `docs/web.md` |
 | iOS/iPadOS | – | baut in CI ohne Signatur, verteilt wird erst mit dem Apple Developer Program |
 
 Herunterladen: [www.rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps).

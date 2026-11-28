@@ -51,6 +51,7 @@ jobs:
     with:
       app: rosenweg-stweg
       paket: ch.rosenweg4303.stweg
+      web: true
       titel: Rosenweg STWEG
       veroeffentlichen: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       stationen_seite: ""
