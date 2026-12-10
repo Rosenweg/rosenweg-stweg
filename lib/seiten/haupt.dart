@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../abfrage.dart';
+import '../app.dart';
 import '../daten.dart';
 import '../stweg_api.dart';
 import 'einstellungen.dart';
@@ -46,17 +47,29 @@ class _HauptState extends State<Haupt> {
   String? _oeffneMitteilung;
   final _abos = <StreamSubscription<Object>>[];
   void Function()? _abmeldenAbmelden;
+  int _daten = 0; // Meldung bei offener App (neueDaten): Seiten laden neu, der Reiter bleibt
 
   @override
   void initState() {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): Abfrage im Hintergrund abmelden
-    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    // (nicht in der Vorfuehrung: die echte Anmeldung beim System bleibt)
+    if (!widget.sitzung.festerTransport) {
+      _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    }
+    neueDaten.addListener(_neueDaten);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.sitzung.rechte.laden().ignore();
       _laden();
       _benachrichtigungen();
     });
+  }
+
+  /// Meldung (FCM oder eigene Verbindung) bei offener App: Gemeinschaften und Seiten neu laden.
+  void _neueDaten() {
+    if (!mounted || widget.sitzung.festerTransport) return;
+    setState(() => _daten++);
+    _laden();
   }
 
   Future<AppSpeicher> _sp() async => widget.speicher ?? await AppSpeicher.app();
@@ -127,6 +140,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    neueDaten.removeListener(_neueDaten);
     _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
@@ -171,19 +185,19 @@ class _HauptState extends State<Haupt> {
               titel: 'Übersicht',
               symbol: Icons.home_outlined,
               gewaehltSymbol: Icons.home,
-              seite: (_) => UebersichtSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter, oeffneMitteilung: _oeffneMitteilung),
+              seite: (_) => UebersichtSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter, oeffneMitteilung: _oeffneMitteilung),
             ),
             GeruestZiel(
               titel: 'Kontakte',
               symbol: Icons.contacts_outlined,
               gewaehltSymbol: Icons.contacts,
-              seite: (_) => KontakteSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter),
+              seite: (_) => KontakteSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter),
             ),
             GeruestZiel(
               titel: 'Haus',
               symbol: Icons.apartment_outlined,
               gewaehltSymbol: Icons.apartment,
-              seite: (_) => HausSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter),
+              seite: (_) => HausSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter),
             ),
           ],
         ),
