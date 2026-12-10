@@ -45,7 +45,7 @@ Link, Vorschau), Bild einfügen, **wer sie lesen darf** (Vorgabe: Bewohner der S
 
 ### Benachrichtigungen
 
-Menü ⋮ → Benachrichtigungen: je Gemeinschaft ein Schalter, standardmässig aus. Es kommen nur
+Konto-Menü → Einstellungen, Abschnitt „Benachrichtigungen“: je Gemeinschaft ein Schalter, standardmässig aus. Es kommen nur
 Mitteilungen mit „Wichtig“. Kein Push-Dienst: Android prüft etwa alle 15 Minuten, iOS wann es dem
 System passt, am Computer alle 5 Minuten bei laufender App. Antippen öffnet die Gemeinschaft.
 
