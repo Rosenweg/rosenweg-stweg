@@ -27,8 +27,8 @@ void main() => rosenwegStarten(
   appAngaben,
   (sitzung) => Haupt(
     sitzung: sitzung,
-    // Vorfuehrung (fester Transport): nichts beim System anmelden
-    hintergrund: sitzung.festerTransport ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
+    // Vorfuehrung: nichts beim System anmelden
+    hintergrund: vorfuehrungLaeuft ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
   ),
   push: RosenwegPush(beiNachricht: (_) => neueDaten.value++),
   vorfuehrung: RosenwegVorfuehrung(transport: Attrappe.new, text: 'Beispiel-Gemeinschaften und Mitteilungen mit erfundenen Personen'),

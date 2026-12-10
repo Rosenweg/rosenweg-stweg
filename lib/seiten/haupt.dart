@@ -54,7 +54,7 @@ class _HauptState extends State<Haupt> {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): Abfrage im Hintergrund abmelden
     // (nicht in der Vorfuehrung: die echte Anmeldung beim System bleibt)
-    if (!widget.sitzung.festerTransport) {
+    if (!vorfuehrungLaeuft) {
       _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
     }
     neueDaten.addListener(_neueDaten);
@@ -67,14 +67,14 @@ class _HauptState extends State<Haupt> {
 
   /// Meldung (FCM oder eigene Verbindung) bei offener App: Gemeinschaften und Seiten neu laden.
   void _neueDaten() {
-    if (!mounted || widget.sitzung.festerTransport) return;
+    if (!mounted || vorfuehrungLaeuft) return;
     setState(() => _daten++);
     _laden();
   }
 
-  /// Vorfuehrung (fester Transport): Auswahl und Benachrichtigungen nur im
+  /// Vorfuehrung: Auswahl und Benachrichtigungen nur im
   /// Speicher, die echten Einstellungen der Person bleiben unberuehrt.
-  late final AppSpeicher? _speicher = widget.speicher ?? (widget.sitzung.festerTransport ? AppSpeicher.imSpeicher() : null);
+  late final AppSpeicher? _speicher = widget.speicher ?? (vorfuehrungLaeuft ? AppSpeicher.imSpeicher() : null);
 
   Future<AppSpeicher> _sp() async => _speicher ?? await AppSpeicher.app();
 
@@ -137,7 +137,7 @@ class _HauptState extends State<Haupt> {
 
   /// Am Computer fragt die laufende App selbst (kein System-Hintergrund).
   Future<void> _nachfragen() async {
-    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !widget.sitzung.festerTransport) {
+    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !vorfuehrungLaeuft) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, stwegAbfrage, sitzung: widget.sitzung);
     }
   }

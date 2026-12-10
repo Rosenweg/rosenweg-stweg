@@ -31,3 +31,8 @@ const appAngaben = RosenwegApp(
 /// Die Vorfuehrung (`--dart-define=RW_ATTRAPPE=1` oder „Vorführung ansehen“)
 /// steht in main.dart (`RosenwegVorfuehrung`).
 final neueDaten = ValueNotifier<int>(0);
+
+/// Laeuft gerade die Vorfuehrung (Play-Build „Vorführung ansehen“ oder
+/// RW_ATTRAPPE=1)? Dann nichts Echtes: nichts beim System an- oder abmelden,
+/// keine Erinnerungen planen, Einstellungen nur im Speicher.
+bool get vorfuehrungLaeuft => rosenwegAttrappeSchalter || RosenwegVorfuehrung.laeuft.value;
