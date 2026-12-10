@@ -72,7 +72,11 @@ class _HauptState extends State<Haupt> {
     _laden();
   }
 
-  Future<AppSpeicher> _sp() async => widget.speicher ?? await AppSpeicher.app();
+  /// Vorfuehrung (fester Transport): Auswahl und Benachrichtigungen nur im
+  /// Speicher, die echten Einstellungen der Person bleiben unberuehrt.
+  late final AppSpeicher? _speicher = widget.speicher ?? (widget.sitzung.festerTransport ? AppSpeicher.imSpeicher() : null);
+
+  Future<AppSpeicher> _sp() async => _speicher ?? await AppSpeicher.app();
 
   Future<void> _laden() async {
     setState(() {
@@ -133,7 +137,7 @@ class _HauptState extends State<Haupt> {
 
   /// Am Computer fragt die laufende App selbst (kein System-Hintergrund).
   Future<void> _nachfragen() async {
-    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon) {
+    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !widget.sitzung.festerTransport) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, stwegAbfrage, sitzung: widget.sitzung);
     }
   }
@@ -178,7 +182,7 @@ class _HauptState extends State<Haupt> {
           // nicht auf geteilten Telefonen), Über, Abmelden
           sitzung: s,
           einstellungen: (_) => [
-            if (!s.geteiltesTelefon) BenachrichtigungenAbschnitt(liste: liste, speicher: widget.speicher),
+            if (!s.geteiltesTelefon) BenachrichtigungenAbschnitt(liste: liste, speicher: _speicher),
           ],
           ziele: [
             GeruestZiel(
