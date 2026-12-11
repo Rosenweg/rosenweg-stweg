@@ -6,18 +6,19 @@ import '../abfrage.dart';
 import '../daten.dart';
 
 /// Benachrichtigungen: je Gemeinschaft ein Schalter (Opt-in, standardmaessig aus).
-/// Es kommen nur Mitteilungen mit dem Haeckchen "wichtig".
-class EinstellungenSeite extends StatefulWidget {
-  const EinstellungenSeite({super.key, required this.sitzung, required this.liste, this.speicher});
-  final RosenwegSitzung sitzung;
+/// Es kommen nur Mitteilungen mit dem Haeckchen "wichtig". Abschnitt der
+/// Einstellungsseite der Basis (Konto-Menue → „Einstellungen“); nicht auf
+/// geteilten Telefonen.
+class BenachrichtigungenAbschnitt extends StatefulWidget {
+  const BenachrichtigungenAbschnitt({super.key, required this.liste, this.speicher});
   final List<Gemeinschaft> liste;
   final AppSpeicher? speicher;
 
   @override
-  State<EinstellungenSeite> createState() => _EinstellungenSeiteState();
+  State<BenachrichtigungenAbschnitt> createState() => _BenachrichtigungenAbschnittState();
 }
 
-class _EinstellungenSeiteState extends State<EinstellungenSeite> {
+class _BenachrichtigungenAbschnittState extends State<BenachrichtigungenAbschnitt> {
   Set<int>? _an;
 
   @override
@@ -44,33 +45,32 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
   @override
   Widget build(BuildContext context) {
     final an = _an;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Benachrichtigungen')),
-      body: an == null
-          ? const LadeAnzeige()
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const Text('Du bekommst eine Benachrichtigung, wenn der Ausschuss oder die Verwaltung eine Mitteilung als „wichtig“ markiert. '
-                    'Alles andere siehst du beim Öffnen der App.'),
-                const SizedBox(height: 8),
-                for (final g in widget.liste)
-                  SwitchListTile(
-                    title: Text(g.name),
-                    subtitle: g.adresse.isEmpty ? null : Text(g.adresse),
-                    value: an.contains(g.nr),
-                    onChanged: (v) => _umschalten(g.nr, v),
-                  ),
-                SwitchListTile(
-                  title: const Text('Kooperation'),
-                  value: an.contains(kooperationNr),
-                  onChanged: (v) => _umschalten(kooperationNr, v),
+    return EinstellungsAbschnitt(
+      titel: 'Benachrichtigungen',
+      symbol: Icons.notifications_outlined,
+      erklaerung: 'Du bekommst eine Benachrichtigung, wenn der Ausschuss oder die Verwaltung eine Mitteilung als „wichtig“ markiert. '
+          'Alles andere siehst du beim Öffnen der App.',
+      zeilen: an == null
+          ? const [LadeAnzeige()]
+          : [
+              for (final g in widget.liste)
+                EinstellungsSchalter(
+                  titel: g.name,
+                  untertitel: g.adresse.isEmpty ? null : g.adresse,
+                  wert: an.contains(g.nr),
+                  onChanged: (v) => _umschalten(g.nr, v),
                 ),
-                const SizedBox(height: 8),
-                Text('Android prüft etwa alle 15 Minuten, iOS wann es dem System passt, am Computer alle 5 Minuten, solange die App läuft.',
+              EinstellungsSchalter(
+                titel: 'Kooperation',
+                wert: an.contains(kooperationNr),
+                onChanged: (v) => _umschalten(kooperationNr, v),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('Android prüft etwa alle 15 Minuten, iOS wann es dem System passt, am Computer alle 5 Minuten, solange die App läuft.',
                     style: Theme.of(context).textTheme.bodySmall),
-              ],
-            ),
+              ),
+            ],
     );
   }
 }

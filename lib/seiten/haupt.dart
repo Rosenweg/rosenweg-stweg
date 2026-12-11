@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../abfrage.dart';
+import '../app.dart';
 import '../daten.dart';
 import '../stweg_api.dart';
 import 'einstellungen.dart';
@@ -45,10 +46,18 @@ class _HauptState extends State<Haupt> {
   int _runde = 0;
   String? _oeffneMitteilung;
   final _abos = <StreamSubscription<Object>>[];
+  void Function()? _abmeldenAbmelden;
+  int _daten = 0; // Meldung bei offener App (neueDaten): Seiten laden neu, der Reiter bleibt
 
   @override
   void initState() {
     super.initState();
+    // Abmelden (Konto-Menue oder Einstellungen): Abfrage im Hintergrund abmelden
+    // (nicht in der Vorfuehrung: die echte Anmeldung beim System bleibt)
+    if (!vorfuehrungLaeuft) {
+      _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    }
+    neueDaten.addListener(_neueDaten);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.sitzung.rechte.laden().ignore();
       _laden();
@@ -56,7 +65,18 @@ class _HauptState extends State<Haupt> {
     });
   }
 
-  Future<AppSpeicher> _sp() async => widget.speicher ?? await AppSpeicher.app();
+  /// Meldung (FCM oder eigene Verbindung) bei offener App: Gemeinschaften und Seiten neu laden.
+  void _neueDaten() {
+    if (!mounted || vorfuehrungLaeuft) return;
+    setState(() => _daten++);
+    _laden();
+  }
+
+  /// Vorfuehrung: Auswahl und Benachrichtigungen nur im
+  /// Speicher, die echten Einstellungen der Person bleiben unberuehrt.
+  late final AppSpeicher? _speicher = widget.speicher ?? (vorfuehrungLaeuft ? AppSpeicher.imSpeicher() : null);
+
+  Future<AppSpeicher> _sp() async => _speicher ?? await AppSpeicher.app();
 
   Future<void> _laden() async {
     setState(() {
@@ -117,13 +137,15 @@ class _HauptState extends State<Haupt> {
 
   /// Am Computer fragt die laufende App selbst (kein System-Hintergrund).
   Future<void> _nachfragen() async {
-    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon) {
+    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !vorfuehrungLaeuft) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, stwegAbfrage, sitzung: widget.sitzung);
     }
   }
 
   @override
   void dispose() {
+    neueDaten.removeListener(_neueDaten);
+    _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
     }
@@ -156,25 +178,30 @@ class _HauptState extends State<Haupt> {
           key: ValueKey(_runde), // nur eine Benachrichtigung baut neu; der Umschalter behält den Reiter
           titel: Text(s.app.name),
           logo: Padding(padding: const EdgeInsets.all(10), child: FarbLogo(sitzung: s, klein: true)),
-          aktionen: [_Menue(sitzung: s, liste: liste, api: _api)],
+          // Konto-Menue der Basis: Einstellungen (Benachrichtigungen je Gemeinschaft,
+          // nicht auf geteilten Telefonen), Über, Abmelden
+          sitzung: s,
+          einstellungen: (_) => [
+            if (!s.geteiltesTelefon) BenachrichtigungenAbschnitt(liste: liste, speicher: _speicher),
+          ],
           ziele: [
             GeruestZiel(
               titel: 'Übersicht',
               symbol: Icons.home_outlined,
               gewaehltSymbol: Icons.home,
-              seite: (_) => UebersichtSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter, oeffneMitteilung: _oeffneMitteilung),
+              seite: (_) => UebersichtSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter, oeffneMitteilung: _oeffneMitteilung),
             ),
             GeruestZiel(
               titel: 'Kontakte',
               symbol: Icons.contacts_outlined,
               gewaehltSymbol: Icons.contacts,
-              seite: (_) => KontakteSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter),
+              seite: (_) => KontakteSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter),
             ),
             GeruestZiel(
               titel: 'Haus',
               symbol: Icons.apartment_outlined,
               gewaehltSymbol: Icons.apartment,
-              seite: (_) => HausSeite(sitzung: s, api: _api, ort: ort, umschalter: umschalter),
+              seite: (_) => HausSeite(key: ValueKey(_daten), sitzung: s, api: _api, ort: ort, umschalter: umschalter),
             ),
           ],
         ),
@@ -229,39 +256,4 @@ class Umschalter extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Menue oben rechts: Anmeldung, Benachrichtigungen, Ueber, Abmelden (nicht auf
-/// geteilten Telefonen – dort meldet Rosenweg Geraet ab).
-class _Menue extends StatelessWidget {
-  const _Menue({required this.sitzung, required this.liste, required this.api});
-  final RosenwegSitzung sitzung;
-  final List<Gemeinschaft> liste;
-  final StwegApi api;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: 'Mehr',
-    onSelected: (w) async {
-      switch (w) {
-        case 'anmeldung':
-          await zeigeAnmeldung(context, sitzung);
-        case 'benachrichtigungen':
-          await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EinstellungenSeite(sitzung: sitzung, liste: liste)));
-        case 'ueber':
-          await zeigeUeber(context, sitzung.app);
-        case 'abmelden':
-          if (await frage(context, 'Abmelden?', 'Danach musst du dich neu anmelden.', ja: 'Abmelden')) {
-            await HintergrundAbfrage.abmelden(sitzung.app);
-            await sitzung.abmelden();
-          }
-      }
-    },
-    itemBuilder: (_) => [
-      PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${sitzung.name ?? 'angemeldet'}')),
-      if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'benachrichtigungen', child: Text('Benachrichtigungen')),
-      PopupMenuItem(value: 'ueber', child: Text('Über ${sitzung.app.name}')),
-      if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
-    ],
-  );
 }

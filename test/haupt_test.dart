@@ -132,9 +132,26 @@ void main() {
     await t.tap(find.text('Kontakte'));
     await t.pumpAndSettle();
     expect(find.text('PDF'), findsNothing);
-    await t.tap(find.byTooltip('Mehr'));
-    await t.pumpAndSettle();
+    await einstellungenOeffnen(t);
+    expect(find.byKey(const Key('einstellungen-app')), findsNothing, reason: 'keine App-Abschnitte am geteilten Telefon');
     expect(find.text('Benachrichtigungen'), findsNothing);
+  });
+
+  testWidgets('Einstellungen: Benachrichtigungen je Gemeinschaft im Konto-Menue', (t) async {
+    t.view.physicalSize = const Size(412, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final s = RosenwegSitzung(appAngaben, transport: Attrappe());
+    await s.starten();
+    final sp = AppSpeicher.imSpeicher();
+    await t.pumpWidget(RosenwegRahmen(sitzung: s, inhalt: (_) => Haupt(sitzung: s, speicher: sp)));
+    await t.pumpAndSettle();
+    await einstellungenOeffnen(t);
+    await zeile(t, find.text('Kooperation'));
+    expect(find.text('Benachrichtigungen'), findsOneWidget);
+    await t.tap(find.text('Kooperation'));
+    await t.pumpAndSettle();
+    expect(await pushLesen(sp), contains(kooperationNr));
   });
 
   test('Sprünge: Waschküche nur mit Modul, ZEV nur STWEG 3, Projekte nicht für Mieter', () {
@@ -177,4 +194,20 @@ void main() {
     expect(Benachrichtigung.attrappe!.length, 1); // nicht nochmals
     expect(sp, isNotNull);
   });
+}
+
+/// Konto-Menue → „Einstellungen“ (Seite der Basis mit den Abschnitten der App).
+Future<void> einstellungenOeffnen(WidgetTester t) async {
+  await t.tap(find.byTooltip('Konto'));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const Key('konto-einstellungen')));
+  await t.pumpAndSettle();
+}
+
+/// Auf der Einstellungsseite bis zur Zeile scrollen (die Abschnitte der App
+/// stehen unter dem Rosenweg-Teil).
+Future<void> zeile(WidgetTester t, Finder f) async {
+  final liste = find.descendant(of: find.byType(RosenwegEinstellungenSeite), matching: find.byType(Scrollable));
+  await t.scrollUntilVisible(f, 200, scrollable: liste.first);
+  await t.pumpAndSettle();
 }

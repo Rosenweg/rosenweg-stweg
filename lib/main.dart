@@ -16,11 +16,20 @@ void hintergrund() => HintergrundAbfrage.ausfuehren(appAngaben, stwegAbfrage);
 /// (Anmeldeschirm mit Karte, QR, Konto; an Stationen still per Kerberos;
 /// auf geteilten Telefonen ueber Rosenweg Geraet) und der Updater. Erst danach
 /// kommt [Haupt].
+///
+/// push: Meldungen ueber FCM, sonst eigene Verbindung (rosenweg_basis
+/// docs/push.md). Jede Meldung stoesst die Abfrage sofort an; bei offener App
+/// laedt die Ansicht neu ([neueDaten]).
+///
+/// vorfuehrung: im Play-Build „Vorführung ansehen“ mit der Attrappe (erfundene
+/// Daten, kein Server); RW_ATTRAPPE=1 startet gleich die Vorfuehrung.
 void main() => rosenwegStarten(
   appAngaben,
   (sitzung) => Haupt(
     sitzung: sitzung,
-    hintergrund: attrappe ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
+    // Vorfuehrung: nichts beim System anmelden
+    hintergrund: vorfuehrungLaeuft ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
   ),
-  sitzung: attrappe ? RosenwegSitzung(appAngaben, transport: Attrappe()) : null,
+  push: RosenwegPush(beiNachricht: (_) => neueDaten.value++),
+  vorfuehrung: RosenwegVorfuehrung(transport: Attrappe.new, text: 'Beispiel-Gemeinschaften und Mitteilungen mit erfundenen Personen'),
 );
