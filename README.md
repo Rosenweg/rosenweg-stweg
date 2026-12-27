@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/rosenweg-stweg-512.png" width="96" alt="Logo"></p>
 <h1 align="center">Rosenweg STWEG</h1>
-<p align="center">Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.</p>
+<p align="center">Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss Ihrer STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.</p>
 <p align="center"><a href="docs/anleitung.md">Anleitung</a> · <a href="https://www.rosenweg4303.ch/apps">Herunterladen</a></p>
 
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von

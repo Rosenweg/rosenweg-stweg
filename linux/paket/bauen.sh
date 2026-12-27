@@ -196,7 +196,7 @@ Section: utils
 Priority: optional
 Homepage: https://github.com/Rosenweg/rosenweg-stweg
 Description: Rosenweg STWEG
- Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
+ Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss Ihrer STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
  Mit dem Rosenweg-Konto anmelden (an den Stationen still mit der
  Domänenanmeldung). Auf den Stationen aktualisiert os-stationen das Paket,
  auf anderen Debian-Rechnern die App selbst (Quelle: /apps).

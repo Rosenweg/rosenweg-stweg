@@ -12,7 +12,7 @@ const appAngaben = RosenwegApp(
   kennung: 'ch.rosenweg4303.stweg',
   name: 'Rosenweg STWEG',
   ordner: 'rosenweg-stweg',
-  beschreibung: 'Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.',
+  beschreibung: 'Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss Ihrer STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.',
   quelle: 'https://github.com/Rosenweg/rosenweg-stweg',
   logo: AssetImage('assets/logo/rosenweg-stweg-512.png'),
   // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);
