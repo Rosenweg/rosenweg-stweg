@@ -2,7 +2,7 @@
 Type=Application
 Version=1.0
 Name=Rosenweg STWEG
-Comment=Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
+Comment=Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss Ihrer STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
 Exec=rosenweg-stweg
 # Name im Symbol-Thema (hicolor), kein Pfad.
 Icon=rosenweg-stweg
