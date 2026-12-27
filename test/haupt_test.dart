@@ -192,6 +192,18 @@ void main() {
     expect(Benachrichtigung.attrappe!.single.ziel, startsWith('mitteilung/3/'));
     await lauf();
     expect(Benachrichtigung.attrappe!.length, 1); // nicht nochmals
+    // geloescht: verschwindet
+    final id = int.parse(Benachrichtigung.attrappe!.single.ziel!.split('/').last);
+    await StwegApi(s).loeschen(3, id);
+    await lauf();
+    expect(Benachrichtigung.attrappe, isEmpty);
+    // fuer die STWEG ausgeschaltet: verschwindet auch
+    await StwegApi(s).speichern(3, felder: {'titel': 'Lift steht', 'text': 'Heute', 'wichtig': true});
+    await lauf();
+    expect(Benachrichtigung.attrappe!.single.titel, 'Lift steht');
+    await pushSchreiben(const {}, zuvor);
+    await lauf();
+    expect(Benachrichtigung.attrappe, isEmpty);
     expect(sp, isNotNull);
   });
 }
