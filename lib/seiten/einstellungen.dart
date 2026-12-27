@@ -48,8 +48,8 @@ class _BenachrichtigungenAbschnittState extends State<BenachrichtigungenAbschnit
     return EinstellungsAbschnitt(
       titel: 'Benachrichtigungen',
       symbol: Icons.notifications_outlined,
-      erklaerung: 'Du bekommst eine Benachrichtigung, wenn der Ausschuss oder die Verwaltung eine Mitteilung als „wichtig“ markiert. '
-          'Alles andere siehst du beim Öffnen der App.',
+      erklaerung: 'Sie bekommen eine Benachrichtigung, wenn der Ausschuss oder die Verwaltung eine Mitteilung als „wichtig“ markiert. '
+          'Alles andere sehen Sie beim Öffnen der App.',
       zeilen: an == null
           ? const [LadeAnzeige()]
           : [

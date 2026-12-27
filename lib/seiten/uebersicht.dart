@@ -113,7 +113,7 @@ class _UebersichtSeiteState extends State<UebersichtSeite> {
                   Text(ort.name, style: t.headlineSmall),
                   if (g != null && g.adresse.isNotEmpty) Text(g.adresse, style: t.bodyMedium),
                   if (g != null && g.rollen.isNotEmpty)
-                    Text('Du bist: ${g.rollen.map(rolleText).join(', ')}', style: t.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                    Text('Sie sind: ${g.rollen.map(rolleText).join(', ')}', style: t.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   const SizedBox(height: 12),
                   if (sortiert == null)
                     const Padding(padding: EdgeInsets.all(32), child: LadeAnzeige())

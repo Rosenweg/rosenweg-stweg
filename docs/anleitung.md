@@ -1,6 +1,6 @@
 # Rosenweg STWEG – Anleitung
 
-Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss deiner STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
+Meine Gemeinschaft: Mitteilungen, Kontakte, Hausverwaltung und Ausschuss Ihrer STWEG; Mitteilungen schreiben für Ausschuss und Verwaltung.
 
 ## Installieren
 
@@ -17,7 +17,7 @@ Telefon an – in der App gibt es dann kein „Abmelden“.
 
 ## Bedienung
 
-Oben der Umschalter: deine STWEG(s), die MEG und die Kooperation. Wer mehrere
+Oben der Umschalter: Ihre STWEG(s), die MEG und die Kooperation. Wer mehrere
 Gemeinschaften hat, tippt einfach um; die letzte Wahl bleibt. Technik und Präsident
 finden die übrigen STWEGs unter „Weitere“. Die Farbe der App richtet sich nach der
 höchsten Rolle: grün für Technik und Präsident, blau für Ausschuss und Verwaltung, die

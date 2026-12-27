@@ -87,7 +87,7 @@ class _HausSeiteState extends State<HausSeite> {
     if (g == null) {
       return ListView(padding: const EdgeInsets.all(16), children: [
         widget.umschalter,
-        const Hinweis('Die Kooperation hat keine Wohnungen. Wähle oben eine STWEG oder die MEG.'),
+        const Hinweis('Die Kooperation hat keine Wohnungen. Wählen Sie oben eine STWEG oder die MEG.'),
       ]);
     }
     if (_fehler != null) return FehlerAnzeige(text: fehlerText(_fehler!), nochmals: _laden);
@@ -114,7 +114,7 @@ class _HausSeiteState extends State<HausSeite> {
             Abschnitt(
               titel: 'Einstellplätze',
               symbol: Icons.local_parking,
-              erklaerung: g.einstellplaetzeVerwalten ? 'Antippen = Stand ändern.' : 'Platz, Typ und Stand; dein eigener Platz mit Namen.',
+              erklaerung: g.einstellplaetzeVerwalten ? 'Antippen = Stand ändern.' : 'Platz, Typ und Stand; Ihr eigener Platz mit Namen.',
               aktion: pdfOk && g.einstellplaetzeVerwalten
                   ? TextButton(onPressed: () => _pdf('Einstellplätze MEG', '/api/meg/einstellplaetze.pdf', 'einstellplaetze.pdf'), child: const Text('PDF'))
                   : null,
